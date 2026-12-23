@@ -126,7 +126,7 @@ const counterObserver = new IntersectionObserver((entries) => {
 $$('.stat-num').forEach((el) => counterObserver.observe(el));
 
 // ---------- Typing effect ----------
-const roles = ['Application Security Champion', 'Vulnerability Remediation Lead', 'Secure Code Reviewer', 'DevSecOps & Secure Delivery'];
+const roles = ['Cybersecurity & Application Security Leader', 'Application Security Champion', 'Vulnerability Remediation Lead', 'Secure Code Reviewer', 'DevSecOps & Secure Delivery'];
 const typingEl = $('#typing');
 if (prefersReducedMotion) {
   typingEl.textContent = roles[0];

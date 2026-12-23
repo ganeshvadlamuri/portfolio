@@ -52,6 +52,12 @@ Or just open `index.html` in a browser (data loading uses `fetch`, so a local se
 | Certifications, metrics, about copy | `index.html` |
 | Social / contact links | `index.html` (Contact section + JSON-LD block in `<head>`) |
 
+## SEO
+
+Structured data: JSON-LD `Person` + `ProfilePage` + `WebSite` + `BreadcrumbList` (entity-anchored with `@id`), canonical + Open Graph + Twitter cards, `robots.txt`, `sitemap.xml`, `404.html`.
+
+**To rank for the name query "Ganesh Vadlamuri", follow [`docs/SEO-PLAYBOOK.md`](docs/SEO-PLAYBOOK.md)** — Google Search Console verification, sitemap submission and Request Indexing are the required manual steps.
+
 ## Deploy
 
 Push to `main` — GitHub Pages serves the repository root:
