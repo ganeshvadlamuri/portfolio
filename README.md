@@ -1,241 +1,65 @@
-# 👨‍💼 Ganesh Vadlamuri - Portfolio
+# Ganesh Vadlamuri — Portfolio
 
-Your professional portfolio website showcasing experience, skills, and expertise in software engineering.
+Personal portfolio for **Ganesh Vadlamuri** — Application Security Assurance · DevSecOps · Secure Software Delivery.
 
-## 🚀 Quick Start
+**Live:** https://ganeshvadlamuri.github.io/portfolio/
 
-1. **View Portfolio**: Open `index.html` in a browser
-2. **Read Documentation**: Check `/docs` folder
-3. **Update Content**: Edit `data/experience.json` and `data/skills.json`
+## What this is
 
-## 📁 Folder Structure
+A zero-build, zero-dependency static site focused on application security leadership at enterprise scale: SAST/DAST, SCA/OSS scanning, CWE-based vulnerability remediation, secure code review, and secure release governance.
+
+- **Design:** editorial dark theme — Instrument Serif display + Inter body + JetBrains Mono labels, multi-accent color system (emerald / cyan / blue / violet / amber / rose), color-coded sections & cards
+- **Stack:** handcrafted CSS design system (~730 lines, token-driven) + vanilla JS + inline SVG icons — no Tailwind, no Lucide, no frameworks, no runtime CSS generation
+- **Data-driven:** experience & skills load from `data/*.json`; featured projects load from the GitHub API with real-repo fallbacks
+- **Accessible & robust:** skip link, focus-visible styles, ARIA states on the mobile drawer, `prefers-reduced-motion` support, no-JS fallbacks, print / Save-as-PDF stylesheet
+- **SEO:** canonical + Open Graph + Twitter cards, JSON-LD (`Person` + `BreadcrumbList`), `robots.txt`, `sitemap.xml`, `404.html`, custom OG image
+
+## Structure
 
 ```
-portfolio/
-├── index.html          ← Open this in browser
-├── style.css           ← Styling (Tailwind CSS)
-├── script.js           ← Dynamic content
-│
-├── assets/             ← Images
-│   └── profile.jpg
-│
-├── data/               ← Your content (JSON)
-│   ├── experience.json
-│   └── skills.json
-│
-└── docs/               ← Documentation
-    ├── index.md        ← Navigation guide
-    ├── README.md       ← Getting started
-    ├── CHANGELOG.md    ← What's new
-    ├── FAQ.md          ← Q&A
-    ├── SETUP.md        ← Technical details
-    └── SEO.md          ← SEO info
+index.html              Single page · sections 01–08
+style.css               Design system: tokens, components, responsive, print, reduced-motion
+script.js               Mobile menu, scroll reveal, counters, typing, scroll progress,
+                        active-nav scrollspy, experience/skills/projects rendering
+data/
+  experience.json       5 roles with highlights + tech tags
+  skills.json           5 skill categories with proficiency levels
+assets/
+  profile.jpg           720×720 avatar
+  og-image.jpg          1200×630 social card
+  resume.pdf            Application Security resume (Download / Résumé buttons)
+  favicon.svg           Favicon + apple-touch-icon.png
+  logos/                Self-hosted SVG company monograms (Wells Fargo, TXST, AWS, KSR, GNR)
+docs/                   Archive of earlier notes & change logs
+robots.txt · sitemap.xml · 404.html · .nojekyll
 ```
 
-## 📖 Documentation
+## Run locally
 
-### Start With These:
-- **[Documentation Index](/docs/index.md)** - Navigate all docs
-- **[Getting Started](/docs/README.md)** - Quick setup guide
-- **[FAQ](/docs/FAQ.md)** - Common questions
-
-### Reference:
-- **[CHANGELOG](/docs/CHANGELOG.md)** - Recent updates
-- **[Setup Guide](/docs/SETUP.md)** - Technical details
-- **[SEO Details](/docs/SEO.md)** - Optimization info
-
-## ✨ Features
-
-✅ **Fully Responsive** - Looks great on desktop, tablet, mobile
-✅ **Fast Loading** - Optimized for performance
-✅ **SEO Optimized** - Ranks well in search
-✅ **Easy to Update** - Edit JSON files
-✅ **Professional Design** - Modern UI with Tailwind CSS
-✅ **Contact Ready** - Links to email, LinkedIn, GitHub
-
-## 🔧 How to Edit
-
-### Update Your Experience
-Edit `data/experience.json`:
-```json
-{
-  "highlights": [
-    "Achievement 1",
-    "Achievement 2"
-  ]
-}
+```powershell
+npm run dev        # → npx serve .  → http://localhost:3000
 ```
 
-### Update Your Skills
-Edit `data/skills.json`:
-```json
-{
-  "category": "Language",
-  "skills": ["Skill 1", "Skill 2"]
-}
+Or just open `index.html` in a browser (data loading uses `fetch`, so a local server is recommended).
+
+## Editing content
+
+| To change… | Edit |
+|---|---|
+| Colors / palette | `--c1…--c6` and `--accent` tokens at the top of `style.css` |
+| Experience / highlights | `data/experience.json` |
+| Skills & levels | `data/skills.json` |
+| Certifications, metrics, about copy | `index.html` |
+| Social / contact links | `index.html` (Contact section + JSON-LD block in `<head>`) |
+
+## Deploy
+
+Push to `main` — GitHub Pages serves the repository root:
+
+```powershell
+git add -A
+git commit -m "update"
+git push origin main
 ```
 
-### Update Your Info
-Edit `index.html` (Professional Summary section ~line 295)
-
-## 📱 Mobile Responsive
-
-The portfolio automatically adjusts for:
-- 📱 Mobile phones
-- 📱 Tablets
-- 💻 Laptops
-- 🖥️ Desktop monitors
-
-## 🔍 SEO Features
-
-- **65+ Keywords** optimized for search
-- **Schema Markup** for rich snippets
-- **Meta Tags** for better ranking
-- **Name Optimization** - Your name appears 50+ times
-
-## 🌟 Highlights
-
-- **Professional Summary** - 4 visual cards with specializations
-- **Experience** - 5 past positions with achievements
-- **Certifications** - 5 industry certifications listed
-- **Skills** - 50+ technical skills organized by category
-- **Contact** - Direct links to email, LinkedIn, GitHub
-
-## 📊 Content Overview
-
-| Section | Content |
-|---------|---------|
-| Professional Summary | Overview + 4 specialty cards |
-| Experience | 5 jobs with 7 bullet points each |
-| Certifications | 5 certifications |
-| Skills | 50+ skills in 6 categories |
-| Contact | Email, LinkedIn, GitHub |
-
-## 💡 Key Updates
-
-Recent improvements include:
-- ✅ Simplified layout (paragraphs → bullet points)
-- ✅ Visual cards for expertise areas
-- ✅ Enhanced SEO optimization
-- ✅ Better mobile experience
-- ✅ Organized documentation
-
-## 🎯 For Different Users
-
-### Recruiters 👔
-Just visit your portfolio page. Everything is designed to impress!
-
-### You (Portfolio Owner) 📝
-Check `/docs` folder for editing and management guides.
-
-### Developers 👨‍💻
-Check `SETUP.md` for technical details and architecture.
-
-## 🔗 Important Links
-
-- **Portfolio**: https://ganeshvadlamuri.github.io
-- **Email**: ganeshvadlamuri.root@gmail.com
-- **LinkedIn**: linkedin.com/in/ganeshvadlamuri
-- **GitHub**: github.com/ganeshvadlamuri
-
-## 📚 Need Help?
-
-1. **Can't find something?** → Check `/docs/FAQ.md`
-2. **Want to edit?** → Read `/docs/SETUP.md`
-3. **See what changed?** → Read `/docs/CHANGELOG.md`
-4. **Want all docs?** → Check `/docs/index.md`
-
-## 🚀 Getting Started
-
-### Step 1: View Your Portfolio
-```bash
-# Simply open index.html in your browser
-# Or visit: https://ganeshvadlamuri.github.io
-```
-
-### Step 2: Read Documentation
-```
-Go to: /docs folder
-Start with: README.md
-```
-
-### Step 3: Make Changes
-```
-Edit: data/experience.json or data/skills.json
-View: Refresh index.html to see changes
-```
-
-## 📋 Checklist
-
-- ✅ Portfolio displays correctly
-- ✅ All links work
-- ✅ Mobile view looks good
-- ✅ Responsive on different screen sizes
-- ✅ SEO keywords are present
-- ✅ Contact links are active
-
-## 🔐 Files Not to Delete
-
-🚫 **Don't delete these files**:
-- `index.html` - Your portfolio
-- `style.css` - Styling
-- `script.js` - Functionality
-- `data/experience.json` - Your experience
-- `data/skills.json` - Your skills
-
-✅ **Safe to delete**:
-- Old documentation files (after reading)
-- Temporary files
-- Archive files
-
-## 💻 Technical Stack
-
-- **HTML5** - Structure
-- **CSS3** - Styling (with Tailwind CSS)
-- **JavaScript** - Interactivity
-- **JSON** - Data storage
-
-## 🎨 Design Features
-
-- Modern gradient effects
-- Smooth transitions
-- Responsive grid layouts
-- Glass-morphism effect
-- Accessibility optimized
-- Dark theme friendly
-
-## 📈 Performance
-
-- ⚡ Fast loading time
-- 🎯 Optimized images
-- 📊 Clean code structure
-- 🔍 SEO optimized
-- 📱 Mobile first design
-
-## 🤝 Contributing
-
-To update your portfolio:
-1. Edit `data/experience.json` or `data/skills.json`
-2. Refresh `index.html` in browser
-3. Changes appear instantly
-
-## 📝 Version Info
-
-- **Current Version**: 2.0 (Simplified & Reorganized)
-- **Last Updated**: February 2026
-- **Status**: ✅ Production Ready
-
----
-
-## 🎯 Next Steps
-
-1. **View**: Open `index.html` in browser
-2. **Read**: Check `/docs/README.md`
-3. **Edit**: Modify `data/experience.json`
-4. **Share**: Send your portfolio URL to recruiters
-
----
-
-**Ready?** Open `index.html` now! 🚀
-
-For detailed documentation, see `/docs` folder.
+Live at https://ganeshvadlamuri.github.io/portfolio/

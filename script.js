@@ -56,6 +56,17 @@ const sectionMap = navLinks
   .map((link) => ({ link, section: $(link.getAttribute('href')) }))
   .filter((item) => item.section);
 
+let sectionOffsets = [];
+function measureSections() {
+  sectionOffsets = sectionMap.map((item) => ({ item, top: item.section.offsetTop }));
+}
+measureSections();
+window.addEventListener('resize', measureSections);
+window.addEventListener('load', measureSections);
+if ('ResizeObserver' in window) {
+  new ResizeObserver(measureSections).observe(document.body);
+}
+
 function onScroll() {
   const doc = document.documentElement;
   if (progressBar) {
@@ -64,8 +75,8 @@ function onScroll() {
   }
   const marker = window.scrollY + 150;
   let current = null;
-  for (const item of sectionMap) {
-    if (item.section.offsetTop <= marker) current = item;
+  for (const { item, top } of sectionOffsets) {
+    if (top <= marker) current = item;
   }
   navLinks.forEach((link) => link.classList.remove('active'));
   if (current) current.link.classList.add('active');

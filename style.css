@@ -732,4 +732,40 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   .portrait-radar { animation: none; }
 }
 
+/* ---------- Print / Save-as-PDF (recruiter friendly) ---------- */
+@media print {
+  :root {
+    --bg: #fff; --surface: #fff; --surface-2: #fff;
+    --text: #111; --muted: #333; --faint: #555;
+    --line: #d6d6d6; --line-strong: #bdbdbd;
+  }
+  body { background: #fff !important; color: #111; }
+  .bg-grid, .bg-glow, .scroll-progress, .marquee, .site-header, .mobile-menu,
+  #back-to-top, .portrait-radar, .portrait-chip, .hero-actions, .socials,
+  .skip-link, .skeleton, .projects-more { display: none !important; }
+  .container { width: 100%; }
+  .hero { padding: 24px 0 8px; gap: 24px; grid-template-columns: 1fr; }
+  .hero-media { order: -1; }
+  .portrait { width: 150px; }
+  .portrait-frame { background: none; padding: 0; box-shadow: none; }
+  .portrait-frame img { border-radius: 12px; border: 1px solid #ccc; }
+  .portrait::before { display: none; }
+  .hero-title em { -webkit-text-fill-color: #0b7a5c; color: #0b7a5c; }
+  .section { padding: 20px 0 0; }
+  .card, .fact, .job, .skill-card, .cert, .metric, .contact-card {
+    break-inside: avoid; box-shadow: none; background: #fff !important;
+  }
+  .job, .card, .skill-card { border-color: #d6d6d6; }
+  .stat-strip, .stat { border-color: #d6d6d6; }
+  .stat-num, .metric-num, .skill-pct, .job-company, .job-badge, .cert-date,
+  .section-index, .section-head h2 em {
+    color: #0b7a5c !important; -webkit-text-fill-color: #0b7a5c;
+  }
+  .job-badge { background: none; border: 1px solid #0b7a5c; color: #0b7a5c; }
+  .tag { border-color: #ccc; color: #333; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+  a { color: #111; }
+  .card::before, .cert::before { display: none; }
+}
+
 
