@@ -95,7 +95,7 @@ const counterObserver = new IntersectionObserver((entries) => {
 $$('.stat-num').forEach((el) => counterObserver.observe(el));
 
 // ---------- Typing effect ----------
-const roles = ['Senior Software Engineer', 'Full Stack Developer', 'Cloud Architect', 'Microservices Expert'];
+const roles = ['Application Security Champion', 'Vulnerability Remediation Lead', 'Secure Code Reviewer', 'DevSecOps & Secure Delivery'];
 const typingEl = $('#typing');
 if (prefersReducedMotion) {
   typingEl.textContent = roles[0];
@@ -166,13 +166,11 @@ fetch('./data/experience.json')
 // ---------- Skills (data/skills.json) ----------
 const skillsContainer = $('#skills-container');
 const CAT_COLORS = {
-  'Programming Languages': '#f472b6',
-  'Cloud Platforms': '#60a5fa',
-  'Databases': '#34d399',
-  'DevOps & CI/CD': '#fbbf24',
-  'Frameworks & Tools': '#a78bfa',
-  'Data & Analytics': '#fb923c',
-  'AI & Machine Learning': '#22d3ee'
+  'Application Security Assurance': '#34d399',
+  'Vulnerability Lifecycle': '#fbbf24',
+  'Security Governance': '#a78bfa',
+  'Engineering': '#60a5fa',
+  'Cloud & Containers': '#22d3ee'
 };
 
 fetch('./data/skills.json')

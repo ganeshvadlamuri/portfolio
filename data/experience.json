@@ -7,15 +7,18 @@
     "end": null,
     "logo": "assets/logos/wellsfargo.svg",
     "highlights": [
-      "Building enterprise fraud detection and transaction monitoring systems",
-      "Led Java 11→17 and Spring Boot 2.x→3.x modernization (zero downtime)",
-      "Engineered event-driven microservices with Kafka for real-time processing",
-      "Designed secure REST APIs for fraud case management",
-      "Deployed on Kubernetes/OpenShift with Infrastructure as Code",
-      "Implemented Splunk observability and GCP Cloud Logging",
-      "Mentored junior engineers on secure coding practices"
+      "Application security champion and primary technical manager for three enterprise applications supporting fraud, claims-related, transaction monitoring, and regulated banking workflows",
+      "Drive vulnerability remediation across application teams: intake and classify security findings, identify impacted components, determine root causes, coordinate fixes, and validate before closure",
+      "Work with SAST and DAST findings, Checkmarx analysis, Black Duck OSS/SCA results and CWE-classified weaknesses — explaining code-level issues and practical remediation to developers",
+      "Contributed to security remediation across 70+ Java application components and third-party dependencies while maintaining functional behavior and service availability",
+      "Coordinate remediation records, ownership, evidence and closure follow-up using ServiceNow and internal vulnerability management processes",
+      "Participate in annual application penetration-testing activities — test readiness, findings review, remediation coordination and validation with security testing teams",
+      "Support annual security attestations for multiple applications: control reviews, documentation, evidence collection and follow-up actions",
+      "Integrate automated security scanning, build quality checks and deployment controls through Jenkins CI/CD, Git, Docker and artifact management workflows",
+      "Support Java 11→17 and Spring Boot 2.x→3.x modernization, containerized deployment on Kubernetes/OpenShift/GKE, encryption, masking and protection of sensitive PII",
+      "Use Splunk and GCP Cloud Logging/Monitoring to investigate security-fix regressions and production incidents; mentor engineers through technical reviews"
     ],
-    "technologies": ["Java 17", "Spring Boot 3.x", "Spring Security", "OpenShift", "GCP", "GKE", "Kafka", "Jakarta JMS", "MongoDB", "Oracle", "PostgreSQL", "Docker", "Jenkins", "Splunk", "Angular", "React", "Terraform"]
+    "technologies": ["SAST", "DAST", "Checkmarx", "Black Duck", "SCA / OSS", "CWE", "OWASP Top 10", "ServiceNow", "Java 17", "Spring Boot 3.x", "Spring Security", "REST APIs", "Jenkins", "Docker", "Kubernetes", "OpenShift", "GKE", "Splunk", "GCP"]
   },
   {
     "company": "Texas State University",
@@ -25,15 +28,15 @@
     "end": "2024-05-01",
     "logo": "assets/logos/txstate.svg",
     "highlights": [
-      "Maintained university platforms (CLC, SLAC, Campus Recreation)",
-      "Built backend services for student coaching and appointment workflows",
-      "Developed RESTful APIs integrating student information systems",
-      "Created frontend enhancements with Angular/JavaScript",
-      "Containerized services with Docker and Kubernetes",
-      "Implemented AWS CloudWatch monitoring and alerting",
-      "Provided zero-downtime production support during academic sessions"
+      "Developed and maintained Java/Spring Boot applications, REST APIs and student-service integrations with secure engineering practices",
+      "Implemented secure JSON-based interfaces; reviewed application access patterns and input/data validation for university workflows",
+      "Investigated application defects and service failures through source-code debugging and log analysis; implemented and tested fixes",
+      "Performed API, integration, database and functional testing to validate changes and protect data consistency",
+      "Used AWS, Terraform, Docker and Kubernetes for controlled deployment and reliable operations; monitored health with CloudWatch",
+      "Collaborated with campus stakeholders on requirements, change validation and operationally safe releases",
+      "Worked on appointment-scheduling and student-service applications where access control and accurate records were critical"
     ],
-    "technologies": ["Java", "Spring Boot", "Angular", "JavaScript", "AWS", "Terraform", "Docker", "Kubernetes", "MySQL", "PostgreSQL", "AWS CloudWatch", "Git"]
+    "technologies": ["Java", "Spring Boot", "REST APIs", "JSON", "Secure Coding", "AWS", "Terraform", "Docker", "Kubernetes", "CloudWatch", "SQL"]
   },
   {
     "company": "Amazon Web Services",
@@ -43,50 +46,50 @@
     "end": "2022-05-01",
     "logo": "assets/logos/aws.svg",
     "highlights": [
-      "Provisioned secure AWS infrastructure for internal and customer workloads",
-      "Developed reusable Terraform modules (VPCs, subnets, security, IAM)",
-      "Configured Auto Scaling Groups and Application Load Balancers",
-      "Implemented least-privilege IAM roles and policies",
-      "Automated infrastructure provisioning with Python and Bash",
-      "Enabled encryption at rest and in transit using AWS KMS",
-      "Configured CloudWatch metrics, alarms, and log groups"
+      "Supported security-conscious AWS infrastructure provisioning across EC2, S3, RDS, VPC, IAM and networking services",
+      "Developed reusable Terraform modules and Python/Bash automation to standardize configuration and reduce manual changes",
+      "Reviewed IAM roles and policies, least-privilege access, security groups and network permissions for configuration correctness",
+      "Validated storage and database encryption settings, secure configuration controls and governance-related requirements",
+      "Investigated access, networking and cloud-configuration issues through IAM/VPC analysis and CloudWatch logs",
+      "Integrated infrastructure provisioning and validation into Jenkins/Git-based CI/CD workflows",
+      "Collaborated on architecture reviews, technical documentation and remediation of configuration issues"
     ],
-    "technologies": ["AWS", "EC2", "S3", "RDS", "Lambda", "IAM", "VPC", "CloudWatch", "Terraform", "Python", "Bash", "Jenkins", "Git", "Maven"]
+    "technologies": ["AWS", "EC2", "S3", "RDS", "VPC", "IAM", "Least Privilege", "Encryption", "Terraform", "Python", "Bash", "CloudWatch", "Jenkins"]
   },
   {
     "company": "KSR Marine Exports",
     "role": "Software Engineer",
-    "location": "Andhra Pradesh, India",
+    "location": "India",
     "start": "2021-01-01",
     "end": "2022-02-01",
     "logo": "assets/logos/ksr.svg",
     "highlights": [
-      "Designed backend services with Java and Spring Boot",
-      "Built responsive frontend applications with Angular/JavaScript",
-      "Developed REST APIs with Spring Security authentication",
-      "Integrated internal systems with MySQL/PostgreSQL databases",
-      "Designed optimized database schemas and complex SQL queries",
-      "Implemented asynchronous processing and scheduled jobs",
-      "Automated CI/CD pipelines with Jenkins and Docker"
+      "Developed Java/Spring Boot applications, REST APIs and Angular user interfaces with secure development considerations",
+      "Implemented Spring Security authentication and role-based authorization to protect endpoints and business workflows",
+      "Participated in code reviews and defect investigation; delivered corrective changes for reliability and secure request handling",
+      "Tested API authentication flows, input validation, service integration behavior and error handling across frontend and backend",
+      "Built and maintained Jenkins CI/CD automation for repeatable builds, automated tests and controlled deployments",
+      "Containerized application services with Docker; used Splunk and application logs to diagnose incidents and validate fixes",
+      "Reviewed Java changes for authentication, authorization and error-handling concerns; validated SQL/backend integration before release"
     ],
-    "technologies": ["Java", "Spring Boot", "Angular", "JavaScript", "Python", "PostgreSQL", "MySQL", "MongoDB", "Docker", "Jenkins", "Spring Security", "Splunk"]
+    "technologies": ["Java", "Spring Boot", "Spring Security", "Angular", "REST APIs", "Jenkins", "Docker", "Splunk", "SQL"]
   },
   {
     "company": "GNR Health Care",
-    "role": "Software Engineer - Data Systems",
-    "location": "Andhra Pradesh, India",
+    "role": "Software Engineer",
+    "location": "India",
     "start": "2018-08-01",
     "end": "2020-12-01",
     "logo": "assets/logos/gnr.svg",
     "highlights": [
-      "Designed healthcare data ETL pipelines and transformations",
-      "Built Python and SQL logic for data normalization and compliance",
-      "Developed REST APIs to expose datasets to reporting systems",
-      "Designed relational schemas and optimized complex SQL queries",
-      "Implemented data validation and reconciliation checks",
-      "Created batch and near-real-time data processing workflows",
-      "Performed root-cause analysis on data discrepancies"
+      "Developed Java/Spring Boot REST services and Python/SQL processing pipelines for healthcare billing, claims, analytics and compliance reporting",
+      "Implemented data validation, reconciliation and business-rule controls to protect accuracy and integrity of sensitive operational datasets",
+      "Built controlled API integrations connecting source systems, reporting databases and downstream business applications",
+      "Investigated data-processing defects, traced root causes and delivered fixes mindful of downstream reporting impact",
+      "Performed SQL/database testing, API validation and integration checks across ingestion, transformation and reporting workflows",
+      "Automated recurring processing and deployments with Jenkins; monitored pipeline failures and exceptions via Splunk",
+      "Applied secure data-handling practices and validated remediation changes against claims-processing logic to avoid new discrepancies"
     ],
-    "technologies": ["Python", "Java", "Spring Boot", "SQL", "Pandas", "MySQL", "PostgreSQL", "AWS S3", "Jenkins", "Splunk", "REST APIs", "Data Pipeline"]
+    "technologies": ["Java", "Spring Boot", "Python", "SQL", "REST APIs", "Data Validation", "Jenkins", "Splunk"]
   }
 ]
