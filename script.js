@@ -90,9 +90,6 @@ const revealObserver = new IntersectionObserver((entries) => {
     if (!entry.isIntersecting) return;
     entry.target.classList.add('in-view');
     revealObserver.unobserve(entry.target);
-    if (entry.target.classList.contains('skill-card')) {
-      $$('.skill-fill', entry.target).forEach((bar) => bar.classList.add('is-filled'));
-    }
   });
 }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
@@ -102,7 +99,6 @@ function observe(els) {
 
 if (prefersReducedMotion) {
   $$('.reveal').forEach((el) => el.classList.add('in-view'));
-  $$('.skill-fill').forEach((bar) => bar.classList.add('is-filled'));
 } else {
   observe($$('.reveal'));
 }
@@ -200,14 +196,21 @@ fetch('./data/experience.json')
     expContainer.innerHTML = '<p class="contact-note">Experience data is unavailable right now.</p>';
   });
 
-// ---------- Skills (data/skills.json) ----------
+// ---------- Skills (data/skills.json) — bento capability cards + chips ----------
 const skillsContainer = $('#skills-container');
-const CAT_COLORS = {
-  'Application Security Assurance': '#34d399',
-  'Vulnerability Lifecycle': '#fbbf24',
-  'Security Governance': '#a78bfa',
-  'Engineering': '#60a5fa',
-  'Cloud & Containers': '#22d3ee'
+const CAT_META = {
+  'Application Security Assurance': { color: '#34d399', icon: 'shield', desc: 'SAST · DAST · SCA · CWE · Secure code review', featured: true },
+  'Vulnerability Lifecycle': { color: '#fbbf24', icon: 'search', desc: 'Triage → root cause → fix → retest → closure' },
+  'Security Governance': { color: '#a78bfa', icon: 'landmark', desc: 'Attestations · pen-tests · release reviews' },
+  'Engineering': { color: '#60a5fa', icon: 'code', desc: 'Java · Spring Boot · Spring Security · CI/CD' },
+  'Cloud & Containers': { color: '#22d3ee', icon: 'cloud', desc: 'Docker · Kubernetes · GKE · AWS · GCP' }
+};
+const SKILL_ICONS = {
+  shield: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 7.6-8 9-4.6-1.4-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>',
+  search: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M21 21l-4.6-4.6"/><path d="M8.5 11l1.8 1.8 3.2-3.4"/></svg>',
+  landmark: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6"/></svg>',
+  code: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg>',
+  cloud: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9 7 7 0 0 0-13.4 1.8A4.2 4.2 0 0 0 6 19z"/></svg>'
 };
 
 fetch('./data/skills.json')
@@ -215,26 +218,20 @@ fetch('./data/skills.json')
   .then((data) => {
     skillsContainer.innerHTML = '';
     data.forEach((category) => {
-      const color = CAT_COLORS[category.category] || '#34d399';
+      const meta = CAT_META[category.category] || { color: '#34d399', icon: 'shield', desc: '' };
       const card = document.createElement('article');
       card.className = 'skill-card reveal';
-      card.style.setProperty('--cat', color);
+      card.style.setProperty('--cat', meta.color);
       card.innerHTML = `
-        <div class="skill-card-head">
-          <h3 class="skill-cat">${category.category}</h3>
-          <span class="skill-cat-dot" aria-hidden="true"></span>
-        </div>
-        ${category.skills.map((skill) => `
-          <div class="skill-row">
-            <div class="skill-top">
-              <span class="skill-name">${skill.name}</span>
-              <span class="skill-pct">${skill.level}%</span>
-            </div>
-            <div class="skill-bar" role="progressbar" aria-valuenow="${skill.level}" aria-valuemin="0" aria-valuemax="100" aria-label="${skill.name} proficiency">
-              <div class="skill-fill" style="--level: ${skill.level}%;"></div>
-            </div>
-          </div>
-        `).join('')}
+        <header class="skill-head">
+          <span class="skill-icon" aria-hidden="true">${SKILL_ICONS[meta.icon] || SKILL_ICONS.shield}</span>
+          <h3 class="skill-title">${category.category}</h3>
+          ${meta.featured ? '<span class="skill-badge">Core focus</span>' : ''}
+        </header>
+        ${meta.desc ? `<p class="skill-desc">${meta.desc}</p>` : ''}
+        <ul class="skill-chips" aria-label="${category.category} skills">
+          ${category.skills.map((skill) => `<li class="skill-chip">${skill.name}</li>`).join('')}
+        </ul>
       `;
       skillsContainer.appendChild(card);
     });
