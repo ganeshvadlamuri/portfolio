@@ -10,20 +10,25 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#10b981">
-  <meta name="author" content="Ganesh Vadlamuri">
   
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ganeshvadlamuri.github.io/">
+  <meta property="og:site_name" content="Ganesh Vadlamuri - Portfolio">
+  <meta property="og:url" content="https://ganeshvadlamuri.github.io/portfolio/">
   <meta property="og:title" content="Ganesh Vadlamuri - Senior Software Engineer">
   <meta property="og:description" content="6+ years building scalable backend systems, microservices, and cloud solutions">
-  <meta property="og:image" content="https://ganeshvadlamuri.github.io/assets/profile.jpg">
+  <meta property="og:image" content="https://ganeshvadlamuri.github.io/portfolio/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ganesh Vadlamuri - Senior Software Engineer, Wells Fargo">
   
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ganesh Vadlamuri - Senior Software Engineer">
   <meta name="twitter:description" content="Java, Spring Boot, AWS, GCP, Microservices Expert">
+  <meta name="twitter:image" content="https://ganeshvadlamuri.github.io/portfolio/assets/og-image.jpg">
   
-  <link rel="canonical" href="https://ganeshvadlamuri.github.io/">
+  <link rel="canonical" href="https://ganeshvadlamuri.github.io/portfolio/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   
   <!-- JSON-LD Structured Data for SEO -->
   <script type="application/ld+json">
@@ -49,13 +54,13 @@
     },
     "email": "mailto:ganeshvadlamuri.root@gmail.com",
     "telephone": "+1-980-320-0468",
-    "url": "https://ganeshvadlamuri.github.io",
+    "url": "https://ganeshvadlamuri.github.io/portfolio/",
     "sameAs": [
       "https://linkedin.com/in/ganeshvadlamuri",
       "https://github.com/ganeshvadlamuri",
       "https://twitter.com/ganeshvadlamuri"
     ],
-    "image": "https://ganeshvadlamuri.github.io/assets/profile.jpg",
+    "image": "https://ganeshvadlamuri.github.io/portfolio/assets/profile.jpg",
     "description": "Senior Software Engineer with 6+ years of experience designing, developing, and operating large-scale backend systems across Banking & Financial Services, Fraud Detection, Healthcare Data Platforms, Enterprise Analytics, and Cloud-Native Distributed Systems.",
     "alumniOf": [
       {
@@ -149,28 +154,45 @@
         "@type": "ListItem",
         "position": 1,
         "name": "Ganesh Vadlamuri",
-        "item": "https://ganeshvadlamuri.github.io"
+        "item": "https://ganeshvadlamuri.github.io/portfolio/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Senior Software Engineer",
-        "item": "https://ganeshvadlamuri.github.io#experience"
+        "item": "https://ganeshvadlamuri.github.io/portfolio/#experience"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Skills & Expertise",
-        "item": "https://ganeshvadlamuri.github.io#skills"
+        "item": "https://ganeshvadlamuri.github.io/portfolio/#skills"
       }
     ]
   }
   </script>
   
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { accent: '#10b981' },
+          scale: { '115': '1.15' }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@1.95.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Ambient background glow blobs -->
+  <div class="fixed top-20 left-10 w-72 h-72 rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-20 right-10 w-96 h-96 rounded-full bg-blue-500/5 blur-[150px] pointer-events-none z-0"></div>
+  <div class="fixed top-1/2 left-1/3 w-80 h-80 rounded-full bg-purple-500/5 blur-[130px] pointer-events-none z-0"></div>
 
   <!-- Skip to content (Accessibility) -->
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-accent text-black px-4 py-2 rounded">Skip to main content</a>
@@ -183,7 +205,6 @@
       <!-- Desktop Menu -->
       <div class="hidden md:flex gap-8 items-center">
         <a href="#about" class="hover:text-accent transition">About</a>
-        <a href="#journey" class="hover:text-accent transition">Journey</a>
         <a href="#experience" class="hover:text-accent transition">Experience</a>
         <a href="#skills" class="hover:text-accent transition">Skills</a>
         <a href="#achievements" class="hover:text-accent transition">Achievements</a>
@@ -192,18 +213,17 @@
       </div>
       
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden text-2xl" aria-label="Toggle menu">
-        <span id="menu-icon">☰</span>
+      <button id="mobile-menu-btn" class="md:hidden flex items-center text-2xl" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span id="menu-icon"><i data-lucide="menu" class="w-6 h-6 text-white"></i></span>
       </button>
     </div>
     
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-64 bg-black/95 backdrop-blur-sm border-l border-accent/20 md:hidden">
+    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-64 bg-black/95 backdrop-blur-sm border-l border-accent/20 md:hidden" aria-hidden="true">
       <div class="p-6 space-y-6">
-        <button id="close-menu" class="text-2xl float-right" aria-label="Close menu">✕</button>
+        <button id="close-menu" class="text-2xl float-right flex items-center justify-center w-8 h-8 rounded-lg hover:bg-white/10 transition" aria-label="Close menu"><i data-lucide="x" class="w-6 h-6 text-white"></i></button>
         <div class="clear-both pt-8 space-y-4">
           <a href="#about" class="block hover:text-accent transition">About</a>
-          <a href="#journey" class="block hover:text-accent transition">Journey</a>
           <a href="#experience" class="block hover:text-accent transition">Experience</a>
           <a href="#skills" class="block hover:text-accent transition">Skills</a>
           <a href="#achievements" class="block hover:text-accent transition">Achievements</a>
@@ -219,7 +239,7 @@
     <section class="min-h-screen flex items-center justify-center px-6 py-32">
       <div class="max-w-5xl text-center">
         <div class="mb-12">
-          <img src="assets/profile.jpg" alt="Ganesh Vadlamuri - Senior Software Engineer" class="w-48 h-48 rounded-full mx-auto border-4 border-accent/40 shadow-2xl hero-glow" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22192%22 height=%22192%22%3E%3Crect fill=%22%2310b981%22 width=%22192%22 height=%22192%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2272%22 fill=%22%23000%22 font-weight=%22bold%22%3EGV%3C/text%3E%3C/svg%3E'">
+          <img src="assets/profile.jpg" alt="Ganesh Vadlamuri - Senior Software Engineer" class="w-48 h-48 rounded-full object-cover mx-auto border-4 border-accent/40 shadow-2xl hero-glow" width="192" height="192" fetchpriority="high" decoding="async" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22192%22 height=%22192%22%3E%3Crect fill=%22%2310b981%22 width=%22192%22 height=%22192%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2272%22 fill=%22%23000%22 font-weight=%22bold%22%3EGV%3C/text%3E%3C/svg%3E'">
         </div>
         <h1 class="text-6xl md:text-8xl font-black mb-8 leading-tight">
           Hi, I'm <span class="gradient-rainbow">Ganesh Vadlamuri</span>
@@ -231,8 +251,8 @@
         
         <!-- Prominent CTA -->
         <div class="flex gap-6 justify-center flex-wrap mb-20">
-          <a href="#contact" class="cta-primary">Let's Work Together →</a>
-          <a href="https://ganeshvadlamuri.github.io/resume.pdf" class="px-10 py-5 glass rounded-xl font-bold hover:glow transition text-lg" download>📄 Download Resume</a>
+          <a href="#contact" class="cta-primary inline-flex items-center gap-2">Let's Work Together <i data-lucide="arrow-right" class="w-5 h-5"></i></a>
+          <a href="assets/resume.pdf" class="px-10 py-5 glass rounded-xl font-bold hover:glow transition text-lg inline-flex items-center gap-2" download><i data-lucide="file-text" class="w-5 h-5 text-accent"></i> Download Resume</a>
         </div>
         
         <!-- Tech Stack Logos -->
@@ -274,17 +294,17 @@
         <h2 class="text-5xl md:text-6xl font-black mb-20 text-center">What I <span class="accent">Do Best</span></h2>
         <div class="grid md:grid-cols-3 gap-10">
           <div class="glass rounded-3xl p-10 text-center hover:scale-105 transition-all duration-500">
-            <div class="text-6xl mb-6">⚡</div>
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mx-auto mb-6"><i data-lucide="zap" class="w-8 h-8"></i></div>
             <h3 class="text-2xl font-bold mb-4 gradient-emerald">Microservices Architecture</h3>
             <p class="text-gray-400 leading-relaxed">Designing and building scalable, resilient microservices using Spring Boot, Kafka, and event-driven patterns for high-volume financial systems</p>
           </div>
           <div class="glass-blue rounded-3xl p-10 text-center hover:scale-105 transition-all duration-500">
-            <div class="text-6xl mb-6">☁️</div>
+            <div class="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 mx-auto mb-6"><i data-lucide="cloud" class="w-8 h-8"></i></div>
             <h3 class="text-2xl font-bold mb-4 gradient-blue">Cloud-Native Solutions</h3>
             <p class="text-gray-400 leading-relaxed">Architecting and deploying containerized applications on AWS, GCP, and Kubernetes with Infrastructure as Code using Terraform</p>
           </div>
           <div class="glass-purple rounded-3xl p-10 text-center hover:scale-105 transition-all duration-500">
-            <div class="text-6xl mb-6">🔒</div>
+            <div class="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mx-auto mb-6"><i data-lucide="lock" class="w-8 h-8"></i></div>
             <h3 class="text-2xl font-bold mb-4 gradient-purple">Fraud Detection Systems</h3>
             <p class="text-gray-400 leading-relaxed">Building real-time transaction monitoring, risk analytics, and regulatory compliance systems processing millions of events daily</p>
           </div>
@@ -307,7 +327,7 @@
         <!-- Key Expertise Grid -->
         <div class="grid md:grid-cols-2 gap-6 mb-8">
           <div class="glass rounded-2xl p-8">
-            <div class="text-2xl mb-4">⚡</div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4"><i data-lucide="zap" class="w-5 h-5"></i></div>
             <h3 class="font-bold mb-3 accent">Microservices & Backend</h3>
             <ul class="space-y-2 text-sm text-gray-300">
               <li class="flex gap-2">▸ <span>Java (8/11/17) & Spring Boot architect</span></li>
@@ -318,7 +338,7 @@
           </div>
           
           <div class="glass-blue rounded-2xl p-8">
-            <div class="text-2xl mb-4">☁️</div>
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-4"><i data-lucide="cloud" class="w-5 h-5"></i></div>
             <h3 class="font-bold mb-3 accent-blue">Cloud & DevOps</h3>
             <ul class="space-y-2 text-sm text-gray-300">
               <li class="flex gap-2">▸ <span>AWS & GCP infrastructure</span></li>
@@ -329,7 +349,7 @@
           </div>
           
           <div class="glass-purple rounded-2xl p-8">
-            <div class="text-2xl mb-4">💾</div>
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4"><i data-lucide="database" class="w-5 h-5"></i></div>
             <h3 class="font-bold mb-3 accent-purple">Databases & Data</h3>
             <ul class="space-y-2 text-sm text-gray-300">
               <li class="flex gap-2">▸ <span>SQL: PostgreSQL, Oracle, MySQL</span></li>
@@ -340,7 +360,7 @@
           </div>
           
           <div class="glass-pink rounded-2xl p-8">
-            <div class="text-2xl mb-4">👥</div>
+            <div class="w-10 h-10 rounded-xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400 mb-4"><i data-lucide="users" class="w-5 h-5"></i></div>
             <h3 class="font-bold mb-3 accent-pink">Leadership & Culture</h3>
             <ul class="space-y-2 text-sm text-gray-300">
               <li class="flex gap-2">▸ <span>Team mentoring & code reviews</span></li>
@@ -374,114 +394,7 @@
       </div>
     </section>
 
-    <!-- Professional Journey Timeline -->
-    <section id="journey" class="py-32 px-6 section-border-bottom">
-      <div class="max-w-5xl mx-auto section-divider">
-        <h2 class="text-4xl font-bold mb-12 text-center">Professional <span class="accent">Journey</span></h2>
-        <div class="space-y-8">
-          <div class="glass rounded-2xl p-8 border-l-4 border-accent">
-            <div class="flex items-start gap-4">
-              <div class="tech-icon">🏦</div>
-              <div class="flex-1">
-                <div class="flex justify-between items-start flex-wrap gap-2">
-                  <h3 class="text-2xl font-bold accent">Wells Fargo</h3>
-                  <span class="text-sm text-gray-500">Dec 2024 - Present</span>
-                </div>
-                <p class="text-lg text-gray-300 mb-2">Senior Assistant Vice President</p>
-                <p class="text-gray-400 mb-4">Leading fraud detection modernization, upgrading Java 11→17 & Spring Boot 2→3, building event-driven microservices with Kafka, and migrating to GKE/Kubernetes</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Java 17</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Spring Boot 3</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Kafka</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">GCP</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Kubernetes</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="glass rounded-2xl p-8 border-l-4 border-accent/50">
-            <div class="flex items-start gap-4">
-              <div class="tech-icon">🎓</div>
-              <div class="flex-1">
-                <div class="flex justify-between items-start flex-wrap gap-2">
-                  <h3 class="text-2xl font-bold accent">Texas State University</h3>
-                  <span class="text-sm text-gray-500">Aug 2022 - May 2024</span>
-                </div>
-                <p class="text-lg text-gray-300 mb-2">Graduate Software Engineer</p>
-                <p class="text-gray-400 mb-4">Built campus platforms with Spring Boot microservices, Angular frontends, deployed on AWS with Terraform, and implemented CI/CD pipelines</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Spring Boot</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Angular</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">AWS</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Terraform</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="glass rounded-2xl p-8 border-l-4 border-accent/50">
-            <div class="flex items-start gap-4">
-              <div class="tech-icon">☁️</div>
-              <div class="flex-1">
-                <div class="flex justify-between items-start flex-wrap gap-2">
-                  <h3 class="text-2xl font-bold accent">Amazon Web Services</h3>
-                  <span class="text-sm text-gray-500">Mar 2022 - May 2022</span>
-                </div>
-                <p class="text-lg text-gray-300 mb-2">Cloud Engineer</p>
-                <p class="text-gray-400 mb-4">Provisioned secure AWS infrastructure with Terraform, configured VPCs, EC2 Auto Scaling, RDS, and implemented CloudWatch monitoring</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">AWS</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Terraform</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Python</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">CloudWatch</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="glass rounded-2xl p-8 border-l-4 border-accent/30">
-            <div class="flex items-start gap-4">
-              <div class="tech-icon">💼</div>
-              <div class="flex-1">
-                <div class="flex justify-between items-start flex-wrap gap-2">
-                  <h3 class="text-2xl font-bold accent">KSR Marine Exports</h3>
-                  <span class="text-sm text-gray-500">Jan 2021 - Feb 2022</span>
-                </div>
-                <p class="text-lg text-gray-300 mb-2">Software Engineer</p>
-                <p class="text-gray-400 mb-4">Developed full-stack applications with Spring Boot REST APIs, Angular frontends, MySQL/PostgreSQL databases, and Docker containerization</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Java</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Angular</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">PostgreSQL</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Docker</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="glass rounded-2xl p-8 border-l-4 border-accent/30">
-            <div class="flex items-start gap-4">
-              <div class="tech-icon">🏥</div>
-              <div class="flex-1">
-                <div class="flex justify-between items-start flex-wrap gap-2">
-                  <h3 class="text-2xl font-bold accent">GNR Health Care</h3>
-                  <span class="text-sm text-gray-500">Aug 2018 - Dec 2020</span>
-                </div>
-                <p class="text-lg text-gray-300 mb-2">Software Engineer</p>
-                <p class="text-gray-400 mb-4">Built ETL pipelines for healthcare data, developed REST APIs with Spring Boot, optimized SQL queries, and implemented Splunk monitoring</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Python</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Spring Boot</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">SQL</span>
-                  <span class="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs">Splunk</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+
 
     <!-- About -->
     <section id="about" class="py-32 px-6 section-border">
@@ -489,25 +402,25 @@
         <h2 class="text-4xl font-bold mb-12 text-center">About <span class="accent">Me</span></h2>
         <div class="grid md:grid-cols-2 gap-8">
           <div class="glass rounded-2xl p-8 fade-in">
-            <div class="tech-icon mb-4">🎓</div>
+            <div class="tech-icon flex items-center justify-center mb-4 text-accent"><i data-lucide="graduation-cap" class="w-6 h-6"></i></div>
             <h3 class="text-xl font-bold mb-4 accent">Education</h3>
             <p class="text-gray-300 font-semibold">MS in Computer Science</p>
             <p class="text-sm text-gray-500">Texas State University | GPA: 3.5/4.0 | May 2024</p>
           </div>
           <div class="glass rounded-2xl p-8 fade-in">
-            <div class="tech-icon mb-4">💼</div>
+            <div class="tech-icon flex items-center justify-center mb-4 text-accent"><i data-lucide="briefcase" class="w-6 h-6"></i></div>
             <h3 class="text-xl font-bold mb-4 accent">Current Role</h3>
             <p class="text-gray-300 font-semibold">Senior Assistant Vice President</p>
             <p class="text-sm text-gray-500">Wells Fargo | Dec 2024 - Present</p>
           </div>
           <div class="glass rounded-2xl p-8 fade-in">
-            <div class="tech-icon mb-4">📍</div>
+            <div class="tech-icon flex items-center justify-center mb-4 text-accent"><i data-lucide="map-pin" class="w-6 h-6"></i></div>
             <h3 class="text-xl font-bold mb-4 accent">Location</h3>
             <p class="text-gray-300 font-semibold">Charlotte, North Carolina</p>
             <p class="text-sm text-gray-500">Open to remote opportunities</p>
           </div>
           <div class="glass rounded-2xl p-8 fade-in">
-            <div class="tech-icon mb-4">🚀</div>
+            <div class="tech-icon flex items-center justify-center mb-4 text-accent"><i data-lucide="rocket" class="w-6 h-6"></i></div>
             <h3 class="text-xl font-bold mb-4 accent">Expertise</h3>
             <p class="text-gray-300 font-semibold">Microservices & Cloud Architecture</p>
             <p class="text-sm text-gray-500">Java, Spring Boot, Kafka, AWS, GCP</p>
@@ -566,7 +479,7 @@
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="cert-container">
           <div class="cert-card glass rounded-2xl p-8">
             <div class="flex items-start justify-between mb-4">
-              <div class="tech-icon">☁️</div>
+              <div class="tech-icon flex items-center justify-center text-accent"><i data-lucide="cloud" class="w-6 h-6"></i></div>
               <span class="px-3 py-1 bg-blue-500/20 border border-blue-400/50 rounded-full text-xs font-bold text-blue-300">Apr 2025</span>
             </div>
             <h3 class="font-bold mb-2 gradient-blue text-lg">Google Cloud Digital Leader</h3>
@@ -577,7 +490,7 @@
           </div>
           <div class="cert-card glass rounded-2xl p-8">
             <div class="flex items-start justify-between mb-4">
-              <div class="tech-icon">🤖</div>
+              <div class="tech-icon flex items-center justify-center text-purple-300"><i data-lucide="cpu" class="w-6 h-6"></i></div>
               <span class="px-3 py-1 bg-purple-500/20 border border-purple-400/50 rounded-full text-xs font-bold text-purple-300">Jul 2024</span>
             </div>
             <h3 class="font-bold mb-2 gradient-purple text-lg">Google Gen AI Certified</h3>
@@ -588,7 +501,7 @@
           </div>
           <div class="cert-card glass rounded-2xl p-8">
             <div class="flex items-start justify-between mb-4">
-              <div class="tech-icon">🏗️</div>
+              <div class="tech-icon flex items-center justify-center text-orange-300"><i data-lucide="server" class="w-6 h-6"></i></div>
               <span class="px-3 py-1 bg-orange-500/20 border border-orange-400/50 rounded-full text-xs font-bold text-orange-300">May 2022</span>
             </div>
             <h3 class="font-bold mb-2 gradient-blue text-lg">AWS Cloud Architect</h3>
@@ -599,7 +512,7 @@
           </div>
           <div class="cert-card glass rounded-2xl p-8">
             <div class="flex items-start justify-between mb-4">
-              <div class="tech-icon">🎓</div>
+              <div class="tech-icon flex items-center justify-center text-blue-300"><i data-lucide="award" class="w-6 h-6"></i></div>
               <span class="px-3 py-1 bg-blue-500/20 border border-blue-400/50 rounded-full text-xs font-bold text-blue-300">Apr 2022</span>
             </div>
             <h3 class="font-bold mb-2 gradient-blue text-lg">AWS Academy Graduate</h3>
@@ -610,7 +523,7 @@
           </div>
           <div class="cert-card glass rounded-2xl p-8">
             <div class="flex items-start justify-between mb-4">
-              <div class="tech-icon">🐍</div>
+              <div class="tech-icon flex items-center justify-center text-yellow-300"><i data-lucide="terminal" class="w-6 h-6"></i></div>
               <span class="px-3 py-1 bg-yellow-500/20 border border-yellow-400/50 rounded-full text-xs font-bold text-yellow-300">Apr 2021</span>
             </div>
             <h3 class="font-bold mb-2 gradient-blue text-lg">Joy of Computing (ELITE)</h3>
@@ -646,7 +559,9 @@
           <a href="mailto:ganeshvadlamuri.root@gmail.com?subject=Exciting%20Opportunity&body=Hi%20Ganesh,%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect!" class="group" aria-label="Email Ganesh Vadlamuri">
             <div class="glass rounded-3xl p-10 hover:glow hover:scale-105 transition-all duration-300 h-full relative overflow-hidden">
               <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-pink-500 to-rose-500 group-hover:w-2 transition-all"></div>
-              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-4xl mx-auto mb-6 group-hover:scale-110 transition-transform">📧</div>
+              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                <i data-lucide="mail" class="w-10 h-10 text-white"></i>
+              </div>
               <h3 class="font-bold mb-3 text-xl text-pink-300">Send an Email</h3>
               <p class="text-gray-400 mb-4">ganeshvadlamuri.root@gmail.com</p>
               <p class="text-sm text-gray-500">Typically respond within 24 hours</p>
@@ -656,7 +571,9 @@
           <a href="tel:+19803200468" class="group" aria-label="Call Ganesh Vadlamuri">
             <div class="glass rounded-3xl p-10 hover:glow hover:scale-105 transition-all duration-300 h-full relative overflow-hidden">
               <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-blue-500 to-cyan-500 group-hover:w-2 transition-all"></div>
-              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-4xl mx-auto mb-6 group-hover:scale-110 transition-transform">📱</div>
+              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                <i data-lucide="phone" class="w-10 h-10 text-white"></i>
+              </div>
               <h3 class="font-bold mb-3 text-xl text-blue-300">Give Me a Call</h3>
               <p class="text-gray-400 mb-4">+1 (980) 320-0468</p>
               <p class="text-sm text-gray-500">Available most weekdays</p>
@@ -666,7 +583,9 @@
           <a href="https://calendly.com/ganeshvadlamuri-root/30min" target="_blank" rel="noopener noreferrer" class="group" aria-label="Schedule Meeting">
             <div class="glass rounded-3xl p-10 hover:glow hover:scale-105 transition-all duration-300 h-full relative overflow-hidden">
               <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-green-500 to-emerald-500 group-hover:w-2 transition-all"></div>
-              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center text-4xl mx-auto mb-6 group-hover:scale-110 transition-transform">📅</div>
+              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                <i data-lucide="calendar" class="w-10 h-10 text-white"></i>
+              </div>
               <h3 class="font-bold mb-3 text-xl text-green-300">Schedule a Meeting</h3>
               <p class="text-gray-400 mb-4">Book a time that works for you</p>
               <p class="text-sm text-gray-500">30-min introductory call</p>
@@ -676,7 +595,9 @@
           <a href="https://linkedin.com/in/ganeshvadlamuri" target="_blank" rel="noopener noreferrer" class="group" aria-label="LinkedIn Profile">
             <div class="glass rounded-3xl p-10 hover:glow hover:scale-105 transition-all duration-300 h-full relative overflow-hidden">
               <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-purple-500 to-violet-500 group-hover:w-2 transition-all"></div>
-              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center text-4xl mx-auto mb-6 group-hover:scale-110 transition-transform">💼</div>
+              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                <i data-lucide="linkedin" class="w-10 h-10 text-white"></i>
+              </div>
               <h3 class="font-bold mb-3 text-xl text-purple-300">Connect on LinkedIn</h3>
               <p class="text-gray-400 mb-4">linkedin.com/in/ganeshvadlamuri</p>
               <p class="text-sm text-gray-500">Let's connect professionally</p>
@@ -687,15 +608,15 @@
         <!-- Social Links Row -->
         <div class="flex flex-wrap justify-center gap-6 pt-12 border-t border-accent/20">
           <a href="https://github.com/ganeshvadlamuri" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 px-6 py-3 glass rounded-xl hover:glow transition" aria-label="GitHub Profile">
-            <span class="text-2xl">💻</span>
+            <i data-lucide="github" class="w-5 h-5 text-accent"></i>
             <span class="font-semibold">GitHub</span>
           </a>
           <a href="https://linkedin.com/in/ganeshvadlamuri" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 px-6 py-3 glass rounded-xl hover:glow transition" aria-label="LinkedIn Profile">
-            <span class="text-2xl">💼</span>
+            <i data-lucide="linkedin" class="w-5 h-5 text-accent"></i>
             <span class="font-semibold">LinkedIn</span>
           </a>
-          <a href="https://ganeshvadlamuri.github.io/resume.pdf" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 px-6 py-3 glass rounded-xl hover:glow transition" aria-label="Download Resume">
-            <span class="text-2xl">📄</span>
+          <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 px-6 py-3 glass rounded-xl hover:glow transition" aria-label="Download Resume" download>
+            <i data-lucide="file-text" class="w-5 h-5 text-accent"></i>
             <span class="font-semibold">Resume</span>
           </a>
         </div>
@@ -708,64 +629,9 @@
     <p>&copy; <span id="year"></span> Ganesh Vadlamuri. All rights reserved.</p>
   </footer>
 
-  <!-- SEO Content - Hidden but crawlable for name recognition -->
-  <div class="sr-only" aria-hidden="true">
-    <h2>Ganesh Vadlamuri</h2>
-    <p>Ganesh Vadlamuri is a Senior Software Engineer with 6+ years of experience building scalable backend systems, microservices, and cloud-native applications.</p>
-    
-    <h3>About Ganesh Vadlamuri</h3>
-    <p>Ganesh Vadlamuri works as Senior Assistant Vice President at Wells Fargo in Charlotte, North Carolina. He specializes in fraud detection systems, transaction monitoring, and regulatory reporting platforms.</p>
-    
-    <h3>Ganesh Vadlamuri Professional Summary</h3>
-    <p>Senior Software Engineer with extensive experience in Java, Spring Boot, microservices architecture, AWS, GCP, Apache Kafka, Docker, Kubernetes, and cloud-native architectures. Expert in designing event-driven systems, REST APIs, and managing relational databases including PostgreSQL, Oracle, MySQL, and MongoDB.</p>
-    
-    <h3>Ganesh Vadlamuri Technical Skills</h3>
-    <p>Java 8, Java 11, Java 17, Spring Boot, Spring MVC, Spring Security, Spring Cloud, Spring WebFlux, Spring Integration, Spring REST, JAX-RS, SOAP Web Services, Microservices Architecture, RESTful APIs, Apache Kafka, Kafka Producers, Kafka Consumers, Jakarta JMS, Google Pub/Sub, Amazon SQS, Amazon SNS, RabbitMQ, Event-Driven Architecture</p>
-    <p>AWS EC2, AWS S3, AWS RDS, AWS Lambda, AWS IAM, AWS VPC, AWS DynamoDB, AWS EKS, AWS CloudWatch, AWS SNS, AWS SQS, Google Cloud Platform, GCP GKE, GCP Pub/Sub, GCP IAM, GCP Cloud Logging, GCP Cloud Monitoring, Terraform, Docker, Kubernetes, OpenShift, AWS ECS</p>
-    <p>Jenkins, GitHub Actions, GitLab CI/CD, Maven, Gradle, Artifactory, Git, GitHub, Bitbucket, Oracle Database, PostgreSQL, MySQL, SQL Server, MongoDB, Redis, Cassandra</p>
-    <p>Splunk, AWS CloudWatch, GCP Monitoring, Centralized Logging, Alerting, Production Incident Management, Angular, AngularJS, React JS, TypeScript, JavaScript, RxJS, Swagger, OpenAPI, Postman</p>
-    <p>JUnit, Mockito, Unit Testing, Integration Testing, Functional Testing, Automated Testing, BDD, TDD, Spring Security, Identity and Access Management, IAM, Secure SDLC, SAST, DAST, Vulnerability Remediation, Compliance-Aware Engineering</p>
-    <p>GitHub Copilot, Generative AI Tools, Spring AI, AWS SageMaker, Agile, Scrum, SDLC, Jira, Confluence</p>
-    
-    <h3>Ganesh Vadlamuri Work Experience</h3>
-    <p>Wells Fargo - Senior Assistant Vice President (Dec 2024 - Present) - Charlotte, North Carolina - Full Stack Engineer building fraud detection and transaction monitoring systems</p>
-    <p>Texas State University - Graduate Software Engineer (Aug 2022 - May 2024) - San Marcos, Texas - Developed university systems with Java, Spring Boot, Angular, React, AWS, Terraform, Docker, Kubernetes</p>
-    <p>Amazon Web Services - Cloud Engineer (Mar 2022 - May 2022) - Remote - Designed scalable AWS infrastructure with Terraform, Python, and Infrastructure as Code</p>
-    <p>KSR Marine Exports - Software Engineer (Jan 2021 - Feb 2022) - Andhra Pradesh, India - Built RESTful APIs, backend services with Java and Spring Boot</p>
-    <p>GNR Health Care - Software Engineer - Data Systems (Aug 2018 - Dec 2020) - Andhra Pradesh, India - Designed healthcare data ETL pipelines using Python and SQL</p>
-    
-    <h3>Ganesh Vadlamuri Education</h3>
-    <p>Master of Science in Computer Science - Texas State University, San Marcos, Texas - May 2024 - GPA: 3.5 / 4.0</p>
-    <p>MS Computer Science Texas State University, STEM degree, Computer Science Master's, Graduate degree</p>
-    
-    <h3>Ganesh Vadlamuri Certifications</h3>
-    <p>Google Cloud Digital Leader - Google Cloud - Issued April 2025</p>
-    <p>Google Gen AI Certified (Prompt Design) - Google - Issued July 2024</p>
-    <p>AWS Cloud Architect - Amazon Web Services - Issued May 2022</p>
-    <p>AWS Academy Graduate Cloud Foundations - Amazon Web Services - Issued April 2022</p>
-    <p>The Joy of Computing using Python (ELITE) - NPTEL - Issued April 2021</p>
-    
-    <h3>Ganesh Vadlamuri Achievements</h3>
-    <p>Led Java 11 to Java 17 and Spring Boot 2.x to 3.x modernization with zero production downtime</p>
-    <p>Engineered event-driven microservices processing millions of transactions daily</p>
-    <p>Implemented fraud detection systems for Wells Fargo processing high-volume financial transactions</p>
-    <p>40% performance improvement through optimization and modernization</p>
-    <p>Zero downtime deployments using Kubernetes and OpenShift</p>
-    <p>Mentored junior engineers and promoted secure coding practices</p>
-    
-    <h3>Ganesh Vadlamuri Contact Information</h3>
-    <p>Email: ganeshvadlamuri.root@gmail.com</p>
-    <p>Phone: +1 980-320-0468</p>
-    <p>Location: Charlotte, North Carolina 28262, USA</p>
-    <p>LinkedIn: https://linkedin.com/in/ganeshvadlamuri</p>
-    <p>GitHub: https://github.com/ganeshvadlamuri</p>
-    
-    <h3>SEO Keywords for Ganesh Vadlamuri</h3>
-    <p>Ganesh Vadlamuri, ganeshvadlamuri, Senior Software Engineer, Java developer, Spring Boot expert, AWS specialist, microservices architect, fraud detection expert, Charlotte North Carolina, software engineer Charlotte, Java Spring Boot developer, cloud native developer, Kubernetes expert, Docker expert, AWS certified, cloud architect, Wells Fargo engineer</p>
-  </div>
-
+  <!-- (SEO metadata is provided by the JSON-LD structured data above) -->
   <!-- Back to Top -->
-  <div id="back-to-top" aria-label="Back to top">↑</div>
+  <button id="back-to-top" type="button" aria-label="Back to top">↑</button>
 
   <script src="script.js"></script>
 </body>

@@ -113,3 +113,72 @@ nav { position: sticky; top: 0; z-index: 50; background: rgba(10, 15, 30, 0.95);
 .text-green-300 { color: #86efac; }
 .text-yellow-300 { color: #fcd34d; }
 .text-blue-300 { color: #93c5fd; }
+
+/* Lucide Icons Setup */
+.lucide {
+  display: inline-block;
+  vertical-align: middle;
+  stroke-width: 2px;
+}
+
+/* Skill Progress Bars */
+.skill-progress-bg {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 9999px;
+  height: 6px;
+  width: 100%;
+  margin-top: 10px;
+  overflow: hidden;
+}
+.skill-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  width: 0; /* Managed via script.js style injection */
+  transition: width 1.5s cubic-bezier(0.1, 0.8, 0.25, 1);
+}
+
+/* Timeline dynamic layout */
+.timeline-line {
+  position: relative;
+}
+.timeline-line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(16, 185, 129, 0.3) 0%, rgba(59, 130, 246, 0.2) 50%, rgba(139, 92, 246, 0.1) 100%);
+}
+@media (max-width: 768px) {
+  .timeline-line::before {
+    left: 15px;
+  }
+}
+
+/* Anchor offset for sticky nav */
+section[id] { scroll-margin-top: 88px; }
+
+/* Back-to-top button reset (now a real <button>) */
+#back-to-top { border: none; font-family: inherit; }
+
+/* Keyboard focus visibility */
+:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }
+
+/* Tailwind-style hover:glow utility used across markup */
+.hover\:glow:hover { box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); }
+
+/* Mobile menu: hide from tab order when closed */
+.mobile-menu { visibility: hidden; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s; }
+.mobile-menu.active { visibility: visible; }
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .typing::after { animation: none; }
+}

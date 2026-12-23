@@ -1,0 +1,15 @@
+{
+  "name": "ganesh-vadlamuri-portfolio",
+  "version": "2.0.0",
+  "description": "Ganesh Vadlamuri's professional portfolio website",
+  "scripts": {
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "portfolio",
+    "resume",
+    "static-site"
+  ],
+  "author": "Ganesh Vadlamuri",
+  "license": "ISC"
+}
