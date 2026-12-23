@@ -49,6 +49,30 @@ backToTop.addEventListener('click', () => {
 });
 $('#year').textContent = new Date().getFullYear();
 
+// ---------- Scroll progress bar + active nav section ----------
+const progressBar = $('#scroll-progress');
+const navLinks = $$('.nav-links a');
+const sectionMap = navLinks
+  .map((link) => ({ link, section: $(link.getAttribute('href')) }))
+  .filter((item) => item.section);
+
+function onScroll() {
+  const doc = document.documentElement;
+  if (progressBar) {
+    const max = doc.scrollHeight - window.innerHeight;
+    progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+  }
+  const marker = window.scrollY + 150;
+  let current = null;
+  for (const item of sectionMap) {
+    if (item.section.offsetTop <= marker) current = item;
+  }
+  navLinks.forEach((link) => link.classList.remove('active'));
+  if (current) current.link.classList.add('active');
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
 // ---------- Scroll reveal + animated skill bars ----------
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -115,6 +139,7 @@ if (prefersReducedMotion) {
 
 // ---------- Experience (data/experience.json) ----------
 const expContainer = $('#exp-container');
+const EXP_COLORS = ['#34d399', '#22d3ee', '#60a5fa', '#a78bfa', '#fbbf24'];
 const fmtDate = (value) => new Date(value).toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
 const fmtDuration = (start, end) => {
   if (!end) return 'Current';
@@ -129,10 +154,11 @@ fetch('./data/experience.json')
   .then((r) => { if (!r.ok) throw new Error('Failed to load experience'); return r.json(); })
   .then((data) => {
     expContainer.innerHTML = '';
-    data.forEach((exp) => {
+    data.forEach((exp, idx) => {
       const isCurrent = !exp.end;
       const job = document.createElement('article');
       job.className = `job reveal${isCurrent ? ' job-current' : ''}`;
+      job.style.setProperty('--cat', EXP_COLORS[idx % EXP_COLORS.length]);
       job.innerHTML = `
         <div class="job-head">
           ${exp.logo ? `<span class="job-logo"><img src="${exp.logo}" alt="${exp.company} logo" loading="lazy" onerror="this.remove()"></span>` : ''}
